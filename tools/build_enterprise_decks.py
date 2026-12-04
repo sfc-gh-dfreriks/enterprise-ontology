@@ -27,7 +27,7 @@ from pptx_kit import (  # noqa: E402
 FACTS = json.loads(pathlib.Path("/tmp/enterprise_facts.json").read_text())["facts"]
 SC = {s["id"]: s for s in json.loads(pathlib.Path("/tmp/enterprise_scenarios.json").read_text())}
 SHOTS = {s["id"]: s for s in json.loads(pathlib.Path("/tmp/enterprise_shots/manifest.json").read_text())}
-KIT = pathlib.Path.home() / "Documents" / "SAP" / "Enterprise_Ontology_Presales_Kit"
+KIT = pathlib.Path.home() / "Documents" / "SAP" / "Presales_Kits" / "Enterprise_Ontology_Presales_Kit"
 TOP, BOTTOM, LEFT, RIGHT = 1.32, 5.08, 0.40, 9.50
 FULLW = RIGHT - LEFT
 def content(prs, title, subtitle):

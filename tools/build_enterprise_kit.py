@@ -28,7 +28,7 @@ from docx_kit import AMBER, GREY, SAP_NAVY, body, bullet, callout, h1, h2, money
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FACTS = json.loads(pathlib.Path("/tmp/enterprise_facts.json").read_text())["facts"]
-KIT = pathlib.Path.home() / "Documents" / "SAP" / "Enterprise_Ontology_Presales_Kit"
+KIT = pathlib.Path.home() / "Documents" / "SAP" / "Presales_Kits" / "Enterprise_Ontology_Presales_Kit"
 F = FACTS
 # Scenario results come from the app's own engine (client/src/lib/entScenario.ts), exported
 # by running it on the same data the app serves — never re-implemented here.
