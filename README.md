@@ -158,6 +158,46 @@ objects that read it, from Snowflake's own dependency graph (`tools/export_linea
 | CFO | What does a weaker euro do to reported results, spend and payroll? |
 | CHRO / COO | Where is a headcount reduction safe — and where would it compound a delivery problem? |
 
+## Presales kit
+
+The kit is published in [`presales_kit/`](presales_kit/) (9 files; all data is synthetic). The builders write to
+`~/Documents/SAP/Presales_Kits/Enterprise_Ontology_Presales_Kit/`; copy the result into `presales_kit/` and commit after a rebuild.
+
+| File | What it is |
+|---|---|
+| [`00_Presales_Overview.pptx`](presales_kit/00_Presales_Overview.pptx) | Overview deck for the customer conversation |
+| [`00_START_HERE.docx`](presales_kit/00_START_HERE.docx) | What is in the kit and the order to use it |
+| [`01_Management_Summary.docx`](presales_kit/01_Management_Summary.docx) | One-page business summary |
+| [`02_Demo_Scripts_by_Persona.docx`](presales_kit/02_Demo_Scripts_by_Persona.docx) | Click-by-click demo scripts for each persona |
+| [`03_SE_Quick_Start.docx`](presales_kit/03_SE_Quick_Start.docx) | Get the demo running fast |
+| [`05_Architecture_and_Install.docx`](presales_kit/05_Architecture_and_Install.docx) | Architecture and installation detail |
+| [`06_Setup_and_Access.docx`](presales_kit/06_Setup_and_Access.docx) | Accounts, the Native App listing and access |
+| [`SAP_Enterprise_Ontology_Demo.pptx`](presales_kit/SAP_Enterprise_Ontology_Demo.pptx) | Demo deck |
+| [`SAP_Enterprise_Ontology_Walkthrough.mp4`](presales_kit/SAP_Enterprise_Ontology_Walkthrough.mp4) | Narrated walkthrough video |
+
+## Usage attribution
+
+Every Snowflake session the app server opens is tagged, so its use can be tracked in the account's own query history.
+The server (`server/src/services/snowflake.ts`) runs `ALTER SESSION SET QUERY_TAG` on connect with:
+
+```json
+{"wm":"sf_solutions","uc":"enterprise_ontology","v":"1.0.0","dep":"internal","cmp":"app_server"}
+```
+
+`uc` names the app, `dep` the deployment (`internal` when run in our accounts) and `cmp` the component. The agent `SAP_ENTERPRISE_ANALYST` and the `SAP_ENTERPRISE_ONTOLOGY` database also
+carry the object tag `MFG_ADMIN.USAGE.WC_USE_CASE`, which covers work without a session tag (dynamic-table refreshes,
+agent calls from Snowflake CoWork). To see usage:
+
+```sql
+SELECT DATE_TRUNC(day, START_TIME)::DATE AS day, COUNT(*) AS queries, COUNT(DISTINCT USER_NAME) AS users
+FROM SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
+WHERE TRY_PARSE_JSON(QUERY_TAG):uc::STRING = 'enterprise_ontology'
+  AND START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+GROUP BY 1 ORDER BY 1;
+```
+
+The tag is attribution, not enforcement, and `ACCOUNT_USAGE` lags by up to about 45 minutes.
+
 ## Read this before demoing
 
 - **Demo crosswalk.** The six apps came from different SAP BDC demo tenants and share no customer or supplier keys. Golden records come from a deterministic, rank-based crosswalk; every record carries its match method. In production this is SAP MDG or a match-merge output.
