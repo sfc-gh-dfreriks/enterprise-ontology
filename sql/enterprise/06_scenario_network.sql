@@ -5,7 +5,7 @@
 -- to the golden records so the enterprise scenario engine can draw the
 -- ripple on a map and size the mitigations.
 --
--- Reads Supply Chain 360's own tables only (MANUFACTURING_CODES, PLANT,
+-- Reads Supply Chain's own tables only (MANUFACTURING_CODES, PLANT,
 -- ANALYTICS). Nothing here depends on the Supply Chain Ontology app.
 --
 -- HRS_PER_UNIT is derived — used hours / units shipped, blended across every
@@ -16,7 +16,7 @@ USE DATABASE SAP_ENTERPRISE_ONTOLOGY;
 CREATE SCHEMA IF NOT EXISTS SCENARIO COMMENT = 'Geography, capacity, buffers and capability for scenario impact, risk and mitigation';
 
 -- Physical nodes with their golden record. Legal entities have no address in
--- the 360 apps, so each is placed at its first plant through the SCM company
+-- the SAP BDC apps, so each is placed at its first plant through the SCM company
 -- crosswalk (US -> San Jose, EU -> Dresden, Japan -> Singapore). That siting is
 -- an assumption and is flagged LOCATION_ASSUMED.
 CREATE OR REPLACE VIEW SCENARIO.V_GEO AS

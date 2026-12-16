@@ -140,12 +140,12 @@ def main():
 
     # Source-of-truth reconciliation: enterprise totals equal each app's own total.
     f["reconciliation"] = [
-        {"metric": "Spend (USD)", "app": "Spend 360", "enterprise": f["spend_usd"],
+        {"metric": "Spend (USD)", "app": "Spend", "enterprise": f["spend_usd"],
          "source": q("src_spend", """SELECT ROUND(SUM(s.SPEND * d.RATE_TO_USD)) FROM SAP_SPEND_360.ANALYTICS.DT_SPEND_360 s
             JOIN SAP_WORKING_CAPITAL_360.ANALYTICS.DIM_COMPANY d ON d.CURRENCY = s.CURRENCY""")},
-        {"metric": "Late-delivery cost (USD)", "app": "Supply Chain 360", "enterprise": f["late_cost_usd"],
+        {"metric": "Late-delivery cost (USD)", "app": "Supply Chain", "enterprise": f["late_cost_usd"],
          "source": q("src_late", "SELECT SUM(LATE_COST_USD) FROM SAP_SUPPLY_CHAIN.ANALYTICS.DT_ORDER_FULFILLMENT")},
-        {"metric": "Headcount", "app": "People 360", "enterprise": f["headcount"],
+        {"metric": "Headcount", "app": "People", "enterprise": f["headcount"],
          "source": q("src_hc", "SELECT SUM(HEADCOUNT) FROM SAP_PEOPLE_360.ANALYTICS.DT_WORKFORCE_360")},
     ]
 

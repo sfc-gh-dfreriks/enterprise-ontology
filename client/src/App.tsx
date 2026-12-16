@@ -17,7 +17,7 @@ import EntMitigation from "./pages/ent/EntMitigation";
 
 const TITLES: Record<PageId, string> = {
   "ent-ontology": "Ontology — the governed Enterprise domain",
-  "ent-overview": "Executive Dashboard — six 360 apps, one governed ontology",
+  "ent-overview": "Executive Dashboard — six SAP BDC apps, one governed ontology",
   "ent-snowflake": "Snowflake Ontology Details — the domain inside Snowsight",
   "ask-cortex": "Ask Cortex — grounded analysis across all six apps",
   "ent-usecases": "Management Use Cases — questions only the master ontology can answer",
@@ -27,7 +27,7 @@ const TITLES: Record<PageId, string> = {
   "ent-customers": "Customer 360 — golden customers across Finance, Sales, Working Capital and Supply Chain",
   "ent-suppliers": "Supplier 360 — golden suppliers across Spend, Working Capital, Finance and Supply Chain",
   "ent-crosswalk": "Golden-Record Crosswalk",
-  "ent-lineage": "SAP BDC Lineage — from data products, through the 360 apps, into the ontology",
+  "ent-lineage": "SAP BDC Lineage — from data products, through the SAP BDC apps, into the ontology",
 };
 
 const PAGE_IDS = Object.keys(TITLES) as PageId[];

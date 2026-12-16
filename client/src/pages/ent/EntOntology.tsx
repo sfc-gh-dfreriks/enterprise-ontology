@@ -102,7 +102,7 @@ export default function EntOntology() {
       <div className="rounded-xl border border-sky-200 bg-gradient-to-r from-sky-50 to-white p-4">
         <SourceBadge source="native" asOf={asOf} href={b?.snowsightUrl} />
         <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">
-          The app is built on the governed <b>Enterprise</b> domain, with a subdomain for each 360 app (Finance, Sales,
+          The app is built on the governed <b>Enterprise</b> domain, with a subdomain for each SAP BDC app (Finance, Sales,
           People, Spend, Working Capital). It does not redefine Supplier, Customer, Plant or Sales Order: those are
           <b> reused</b> from the governed Supply Chain domain, so one Supplier means the same thing in every app. Every
           page finds its data by walking these relationships and reading each concept's <b>representations</b>.
@@ -140,7 +140,7 @@ export default function EntOntology() {
           {selName && node.data && (
             <div className="space-y-3">
               <AskCortex compact topic="ent-model" args={{ concept: node.data.name }} label={`Explain ${node.data.name}`}
-                suggestions={[`How does ${node.data.name} connect the 360 apps?`]} />
+                suggestions={[`How does ${node.data.name} connect the SAP BDC apps?`]} />
               <NativePanel n={node.data} asOf={asOf} />
             </div>
           )}

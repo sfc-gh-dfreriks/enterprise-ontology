@@ -93,7 +93,7 @@
     "business_ontology",
     "system_execute_sql"
    ],
-   "before": "The Enterprise 360 model has no AP Invoice entity, so you can't trace individual invoices or their line-level links. Accounts payable appears only as totals: per supplier, and as a payment-days figure per legal entity.",
+   "before": "The Enterprise model has no AP Invoice entity, so you can't trace individual invoices or their line-level links. Accounts payable appears only as totals: per supplier, and as a payment-days figure per legal entity.",
    "after": "In the governed ontology, an AP Invoice is connected to two other entities: it is payable to a Supplier, and it is a kind of Transaction. Both links are active and governed, and the list of relationships is complete.",
    "verdict": "Governed links from the ontology: AP Invoice is a kind of Transaction and is payable to a Supplier. Before, it said the model had no AP Invoice."
   },
@@ -106,7 +106,7 @@
    "after_tools": [
     "business_ontology"
    ],
-   "before": "I couldn't find \"Widget Velocity Quotient\" in the Enterprise 360 model. No metric, column or calculation by that name exists in Finance, Sales, People, Spend, Working Capital or Supply Chain 360, so I can't define it or calculate it from this data.",
+   "before": "I couldn't find \"Widget Velocity Quotient\" in the Enterprise model. No metric, column or calculation by that name exists in Finance, Sales, People, Spend, Working Capital or Supply Chain, so I can't define it or calculate it from this data.",
    "after": "I couldn't find a governed definition for \"Widget Velocity Quotient\" in the Business Ontology I can access. I searched for the full name and for the shorter \"widget velocity\", and neither returned anything.",
    "verdict": "Searches the ontology first, then declines without substituting an industry definition."
   }

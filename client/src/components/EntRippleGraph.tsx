@@ -7,10 +7,10 @@ import { hopColor, severityColor, TYPE_COLOR } from "../lib/entSeverity";
 /**
  * Topology of the enterprise ripple: how far from the event each object sits, in
  * five columns that read left to right as the shock travels — suppliers, plants,
- * customers, legal entities, then the six 360 apps that record it.
+ * customers, legal entities, then the six SAP BDC apps that record it.
  */
 const COLUMN: Record<string, number> = { Supplier: 0, Currency: 0, Plant: 1, Customer: 2, LegalEntity: 3, App: 4 };
-export const COLUMN_LABELS = ["Suppliers", "Plants", "Customers", "Legal entities", "360 apps"];
+export const COLUMN_LABELS = ["Suppliers", "Plants", "Customers", "Legal entities", "SAP BDC apps"];
 
 export function EntRippleGraph({ nodes, links, nodeHits = {}, linkHits = {}, revealHop, highlight, spof, height = 440, protectedNodes }: {
   nodes: ImpactNode[]; links: ImpactLink[]; nodeHits?: Record<string, NodeHit>; linkHits?: Record<string, LinkHit>;

@@ -26,7 +26,7 @@ SEGMENTS = [
     dict(
         id="00_ontology", page="ontology", actions=[("wait", 1500)],
         narration=(
-            "Six S A P 360 apps, [[slnc 200]] Finance, Sales, People, Spend, Working Capital and "
+            "Six S A P B D C apps, [[slnc 200]] Finance, Sales, People, Spend, Working Capital and "
             "Supply Chain, [[slnc 250]] and each one has its own copy of the same customers and "
             "suppliers. [[slnc 400]] This app joins them through one model, governed in "
             "Snowflake's Business Ontology. [[slnc 300]] Twenty-seven concepts. Nineteen are "
@@ -84,7 +84,7 @@ SEGMENTS = [
             "isn't a governed metric, like supplier spend, it says so."
         ),
         popup=dict(title="The agent searches the ontology", figure="before: guessed · after: governed",
-                   body="Definitions from Business Ontology, numbers from the Enterprise 360 "
+                   body="Definitions from Business Ontology, numbers from the Enterprise "
                         "semantic view, each labelled by source."),
     ),
 
@@ -226,7 +226,7 @@ SEGMENTS = [
             "every ledger it touches. [[slnc 400]] All in Snowflake, over data already there."
         ),
         popup=dict(title="One governed model, end to end", figure="no shadow copy",
-                   body="Snowflake Business Ontology over six SAP BDC 360 apps. Explore it at the link "
+                   body="Snowflake Business Ontology over six SAP BDC apps. Explore it at the link "
                         "below."),
     ),
 ]

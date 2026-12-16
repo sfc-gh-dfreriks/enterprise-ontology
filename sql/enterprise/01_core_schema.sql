@@ -1,9 +1,9 @@
 -- =====================================================================
 -- SAP Enterprise Ontology — 01: database, schemas, upper ontology, modules
 --
--- A master ontology over the six SAP BDC 360 applications, built on the
+-- A master ontology over the six SAP BDC applications, built on the
 -- Supply Chain ontology as its baseline (same ONT_* / KG_* layout, same
--- abstract-class pattern). Each 360 app is a MODULE that imports the shared
+-- abstract-class pattern). Each SAP BDC app is a MODULE that imports the shared
 -- upper classes; golden records in XWALK conform identities across modules.
 --
 --   CORE        ONT_* metadata, KG_NODE / KG_EDGE, abstract VW_ONT_* views
@@ -11,14 +11,14 @@
 --   ANALYTICS   cross-domain 360 facts per golden entity
 --   SEMANTIC    semantic view          AGENTS   Cortex Agent
 --
--- Modules: FIN (Finance 360), SAL (Sales 360), PPL (People 360),
---          SPD (Spend 360), WCP (Working Capital 360), SCM (Supply Chain 360)
+-- Modules: FIN (Finance), SAL (Sales), PPL (People),
+--          SPD (Spend), WCP (Working Capital), SCM (Supply Chain)
 -- =====================================================================
 CREATE DATABASE IF NOT EXISTS SAP_ENTERPRISE_ONTOLOGY
-  COMMENT = 'Master ontology spanning Finance, Sales, People, Spend, Working Capital and Supply Chain 360';
+  COMMENT = 'Master ontology spanning Finance, Sales, People, Spend, Working Capital and Supply Chain';
 USE DATABASE SAP_ENTERPRISE_ONTOLOGY;
 CREATE SCHEMA IF NOT EXISTS CORE      COMMENT = 'Ontology metadata (ONT_*), knowledge graph (KG_*), abstract views';
-CREATE SCHEMA IF NOT EXISTS XWALK     COMMENT = 'Golden records and member crosswalk across the six 360 apps (demo crosswalk)';
+CREATE SCHEMA IF NOT EXISTS XWALK     COMMENT = 'Golden records and member crosswalk across the six SAP BDC apps (demo crosswalk)';
 CREATE SCHEMA IF NOT EXISTS ANALYTICS COMMENT = 'Cross-domain 360 facts per golden company, customer and supplier';
 CREATE SCHEMA IF NOT EXISTS SEMANTIC;
 CREATE SCHEMA IF NOT EXISTS AGENTS;
@@ -41,12 +41,12 @@ CREATE OR REPLACE TABLE CORE.ONT_MODULE (
   MODULE VARCHAR, NAME VARCHAR, SOURCE_DATABASE VARCHAR, APP VARCHAR, COLOR VARCHAR, DESCRIPTION VARCHAR);
 INSERT INTO CORE.ONT_MODULE VALUES
   ('CORE','Enterprise core',          'SAP_ENTERPRISE_ONTOLOGY', 'Enterprise Ontology', '#0f172a','Upper classes and golden records shared by every module.'),
-  ('FIN', 'Finance 360',              'SAP_FINANCE_360',         'SAP BDC Finance 360', '#0ea5e9','General ledger, P&L, cost and profit centers, AR and AP aging.'),
-  ('SAL', 'Sales 360',                'SAP_SALES_360',           'SAP Sales 360',       '#22c55e','Customers, sales orders, products and CRM opportunities.'),
-  ('PPL', 'People 360',               'SAP_PEOPLE_360',          'SAP BDC People 360',  '#a855f7','Workforce, departments, compensation, attrition.'),
-  ('SPD', 'Spend 360',                'SAP_SPEND_360',           'SAP BDC Spend 360',   '#f59e0b','Purchase orders, categories, supplier risk, contract compliance.'),
-  ('WCP', 'Working Capital 360',      'SAP_WORKING_CAPITAL_360', 'SAP BDC Working Capital 360','#14b8a6','AR and AP items, DSO / DPO / DIO, cash and early-pay.'),
-  ('SCM', 'Supply Chain 360',         'SAP_SUPPLY_CHAIN',        'Supply Chain 360 + Ontology','#ef4444','Plants, flows, production, equipment, component lots, OTIF.');
+  ('FIN', 'Finance',              'SAP_FINANCE_360',         'SAP BDC Finance', '#0ea5e9','General ledger, P&L, cost and profit centers, AR and AP aging.'),
+  ('SAL', 'Sales',                'SAP_SALES_360',           'SAP Sales',       '#22c55e','Customers, sales orders, products and CRM opportunities.'),
+  ('PPL', 'People',               'SAP_PEOPLE_360',          'SAP BDC People',  '#a855f7','Workforce, departments, compensation, attrition.'),
+  ('SPD', 'Spend',                'SAP_SPEND_360',           'SAP BDC Spend',   '#f59e0b','Purchase orders, categories, supplier risk, contract compliance.'),
+  ('WCP', 'Working Capital',      'SAP_WORKING_CAPITAL_360', 'SAP BDC Working Capital','#14b8a6','AR and AP items, DSO / DPO / DIO, cash and early-pay.'),
+  ('SCM', 'Supply Chain',         'SAP_SUPPLY_CHAIN',        'Supply Chain + Ontology','#ef4444','Plants, flows, production, equipment, component lots, OTIF.');
 
 
 -- ---------------------------------------------------------------- classes
@@ -74,10 +74,10 @@ SELECT column1, column2, column3, column4, 'ENTERPRISE', 'OBJECT', CURRENT_TIMES
   ('GLAccount',       'Entity',      FALSE, 'General ledger account.', 'FIN'),
   ('JournalEntry',    'Transaction', FALSE, 'Posted accounting document (reached via view, not materialised).', 'FIN'),
   ('SalesOrg',        'OrgUnit',     FALSE, 'Sales organisation.', 'SAL'),
-  ('SalesOrder',      'Transaction', FALSE, 'Customer sales order (Sales 360 and Supply Chain 360).', 'SAL'),
+  ('SalesOrder',      'Transaction', FALSE, 'Customer sales order (Sales and Supply Chain).', 'SAL'),
   ('Opportunity',     'Transaction', FALSE, 'CRM opportunity in the pipeline.', 'SAL'),
   ('SellableProduct', 'Product',     FALSE, 'SAP product master record.', 'SAL'),
-  ('Employee',        'Party',       FALSE, 'Worker in the People 360 workforce.', 'PPL'),
+  ('Employee',        'Party',       FALSE, 'Worker in the People workforce.', 'PPL'),
   ('SpendCategory',   'Entity',      FALSE, 'Procurement category.', 'SPD'),
   ('PurchaseOrder',   'Transaction', FALSE, 'Purchase order line (reached via view).', 'SPD'),
   ('ARInvoice',       'Transaction', FALSE, 'Receivable item (reached via view).', 'WCP'),
@@ -88,8 +88,8 @@ SELECT column1, column2, column3, column4, 'ENTERPRISE', 'OBJECT', CURRENT_TIMES
   ('SystemSerial',    'Item',        FALSE, 'One built inspection system.', 'SCM'),
   ('ComponentLot',    'Item',        FALSE, 'Received supplier lot of a BOM component.', 'SCM'),
   -- local member records (sameAs a golden record)
-  ('LocalCustomer',   'Party',       FALSE, 'A customer as one 360 app knows it; sameAs a golden Customer.', 'CORE'),
-  ('LocalSupplier',   'Party',       FALSE, 'A supplier as one 360 app knows it; sameAs a golden Supplier.', 'CORE');
+  ('LocalCustomer',   'Party',       FALSE, 'A customer as one SAP BDC app knows it; sameAs a golden Customer.', 'CORE'),
+  ('LocalSupplier',   'Party',       FALSE, 'A supplier as one SAP BDC app knows it; sameAs a golden Supplier.', 'CORE');
 
 -- ---------------------------------------------------------------- relations
 INSERT INTO CORE.ONT_RELATION_DEF (REL_NAME, DOMAIN_CLASS, RANGE_CLASS, CARDINALITY, IS_HIERARCHICAL, IS_TRANSITIVE,

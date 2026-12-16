@@ -3,9 +3,9 @@
 --
 -- Each source is aggregated to the golden id FIRST, then joined, so a
 -- one-to-many crosswalk never multiplies amounts. Money is converted to USD
--- at the company planning rates in Working Capital 360 (USD 1.00, EUR 1.08,
+-- at the company planning rates in Working Capital (USD 1.00, EUR 1.08,
 -- JPY 0.0067); CRM pipeline in other currencies is excluded and counted.
--- Sales order value is USD orders only (Sales 360 also books EUR, AUD ...).
+-- Sales order value is USD orders only (Sales also books EUR, AUD ...).
 -- =====================================================================
 USE DATABASE SAP_ENTERPRISE_ONTOLOGY;
 

@@ -16,7 +16,7 @@ const SHOTS: { file: string; title: string; where: string; points: string[]; why
       "The Enterprise domain with its Finance, Sales, People, Spend and Working Capital subdomains",
       "Cross-domain relationships into the governed Supply Chain concepts: Legal Entity buys from Supplier, sells to Customer, owns Plant",
     ],
-    why: "One governed model spans all six 360 apps. Supplier and Customer are defined once, in Supply Chain, and reused here.",
+    why: "One governed model spans all six SAP BDC apps. Supplier and Customer are defined once, in Supply Chain, and reused here.",
   },
   {
     file: "ent_bo_list.png", title: "Every concept, by domain", where: "Business Ontology → List",

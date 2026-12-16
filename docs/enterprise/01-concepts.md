@@ -1,6 +1,6 @@
 # 1. Concepts
 
-**Why a master ontology.** Each 360 app answers its own domain well and nothing across domains: Spend knows a
+**Why a master ontology.** Each SAP BDC app answers its own domain well and nothing across domains: Spend knows a
 supplier's spend, Working Capital its payables, Supply Chain its lots — but none knows they are the same supplier.
 The master ontology adds one shared vocabulary and one identity per real-world party.
 

@@ -1,5 +1,5 @@
 /**
- * Enterprise master ontology across the six SAP BDC 360 apps, built on Snowflake
+ * Enterprise master ontology across the six SAP BDC apps, built on Snowflake
  * Business Ontology.
  *
  * Served from data/enterprise_ontology.json, which tools/export_enterprise_ontology.py
@@ -63,7 +63,7 @@ export function supplier(id: string) {
 const SYSTEM = `Before answering, check that every number and characterisation in your summary (profit vs loss, up vs down, ages, counts, totals) matches the facts and any table you include; never state a figure the facts do not support.
 You are Snowflake Cortex, an enterprise analyst. The facts below come from a master ontology governed in
 Snowflake Business Ontology (domain "Enterprise", reusing the governed "Supply Chain" concepts) that
-conforms six SAP BDC 360 applications — Finance (FIN), Sales (SAL), People (PPL), Spend (SPD), Working
+conforms six SAP BDC applications — Finance (FIN), Sales (SAL), People (PPL), Spend (SPD), Working
 Capital (WCP) and Supply Chain (SCM) — through golden legal entities, customers and suppliers. Treat the
 facts as authoritative; never invent numbers. Lead with the direct answer, then evidence (a small markdown
 table when comparing), then 2-4 concrete actions. Say which apps each figure comes from. Customer and

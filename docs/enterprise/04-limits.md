@@ -4,15 +4,15 @@
 
 **Currency.** Money is USD at the Working Capital planning rates (EUR 1.08, JPY 0.0067, USD 1). Sales order value counts USD orders only.
 
-**Scale between apps.** Sales 360 order values come from the BDC demo tenant and are far larger than the Supply Chain demo orders. Compare within an app, not across.
+**Scale between apps.** Sales order values come from the BDC demo tenant and are far larger than the Supply Chain demo orders. Compare within an app, not across.
 
 **Company mapping.** Supply Chain plants carry company codes 1000/2000/3000; they are mapped to US, EU and Japan Operations by region. On the maps each legal entity sits at its first plant.
 
 **Private preview.** Snowflake Business Ontology is enabled on the US account only (MSB89522). The EU and APAC copies keep serving the exported snapshot (data/ent_business_ontology.json); their instance data is parity-checked against US, the governed graph is not replicated. For the same reason the agent's ontology search runs in US only.
 
-**Demo enrichment.** Some 360 inputs are demo enrichment or CRM export rather than an SAP BDC data product; BDC Lineage labels each one.
+**Demo enrichment.** Some SAP BDC inputs are demo enrichment or CRM export rather than an SAP BDC data product; BDC Lineage labels each one.
 
-**Mitigation.** Reroutes, stock cover and capacity come from Supply Chain 360 data and are planning grade. Second source, hedging, insurance and re-sale are labelled assumptions you set.
+**Mitigation.** Reroutes, stock cover and capacity come from Supply Chain data and are planning grade. Second source, hedging, insurance and re-sale are labelled assumptions you set.
 
 **Mitigation is planning grade.** Hours per unit are blended across a plant's work centers; reroutes do not model freight or
 qualification cost. Levers marked *your assumption* are inputs, not findings.

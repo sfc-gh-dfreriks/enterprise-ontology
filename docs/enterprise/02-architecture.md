@@ -7,7 +7,7 @@ SAP_ENTERPRISE_ONTOLOGY
   CORE       KG_NODE / KG_EDGE (instances), VW_ONT_* class views (7 new for the Business Ontology)
   XWALK      GOLDEN_COMPANY / CUSTOMER / SUPPLIER / DEPARTMENT, *_MEMBER, V_CROSSWALK
   ANALYTICS  DT_COMPANY_360, DT_CUSTOMER_360, DT_SUPPLIER_360   (3 dynamic tables, 1-day lag)
-  SCENARIO   V_GEO, V_FLOW, V_PLANT_CAPACITY, V_PLANT_BUFFER, V_SUBSTITUTION   (from Supply Chain 360 tables)
+  SCENARIO   V_GEO, V_FLOW, V_PLANT_CAPACITY, V_PLANT_BUFFER, V_SUBSTITUTION   (from Supply Chain tables)
         │  represented by
 Snowflake Business Ontology (MSB89522)
   Enterprise (+ Finance, People, Sales, Spend, Working Capital)   19 concepts
@@ -29,9 +29,9 @@ cannot multiply amounts. That is why the enterprise totals equal each app's own:
 
 | Metric | Source app | App total | Enterprise total |
 |---|---|---|---|
-| Spend (USD) | Spend 360 | 4,658,904 | 4,658,904 |
-| Late-delivery cost (USD) | Supply Chain 360 | 4,404,745 | 4,404,745 |
-| Headcount | People 360 | 1,292 | 1,292 |
+| Spend (USD) | Spend | 4,658,904 | 4,658,904 |
+| Late-delivery cost (USD) | Supply Chain | 4,404,745 | 4,404,745 |
+| Headcount | People | 1,292 | 1,292 |
 
 **Graph holds identity, not transactions.** 1,928 nodes and 3,790 edges: golden and member
 records, plants, tools, departments, categories, employees. Transactions stay in the source apps; edge `WEIGHT` carries

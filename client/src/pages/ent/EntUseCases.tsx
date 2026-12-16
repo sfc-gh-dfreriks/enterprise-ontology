@@ -10,7 +10,7 @@ interface UseCase { id: string; role: string; question: string; apps: string; pa
   metric: (c: Ctx) => string; why: string }
 
 
-/** Management questions the master ontology answers that no single 360 app can. Every figure is live. */
+/** Management questions the master ontology answers that no single SAP BDC app can. Every figure is live. */
 const CASES: UseCase[] = [
   { id: "uc-entity-health", role: "CEO / CFO", question: "Which legal entity is weakest across finance, cash, people and delivery?",
     apps: "FIN,WCP,PPL,SPD,SCM", path: "LegalEntity ← ownedBy Plant · employs Employee · buysFrom Supplier", open: "ent-overview",
@@ -72,7 +72,7 @@ export default function EntUseCases({ onNavigate }: { onNavigate: (p: string) =>
     <div className="space-y-4">
       <BuiltOn walks="Each answer walks the Enterprise domain across apps: Legal Entity, Customer, Supplier, Department, Employee and the money documents." />
       <p className="max-w-4xl text-sm text-slate-600">
-        Ten management questions that <b>no single 360 app can answer</b>, because each needs facts from two or more apps joined on
+        Ten management questions that <b>no single SAP BDC app can answer</b>, because each needs facts from two or more apps joined on
         the same company, customer or supplier. Each card shows the live answer, the ontology path it travels and the page that explores it.
       </p>
       <AskCortex topic="ent-usecases" label="Ask Cortex about Management Use Cases"

@@ -13,7 +13,7 @@ import { BuiltOn } from "../../components/SourceBadge";
  * OBJECT_DEPENDENCIES, so nothing on this page is hand-listed.
  */
 
-// Layer tones match the 360 apps' Lineage pages, plus one for the enterprise layer.
+// Layer tones match the SAP BDC apps' Lineage pages, plus one for the enterprise layer.
 const TONE: Record<string, string> = {
   sap: "border-slate-300 bg-slate-50 text-slate-800",
   bronze: "border-amber-300 bg-amber-50 text-amber-900",
@@ -113,7 +113,7 @@ export default function EntLineage() {
 
   return (
     <div className="space-y-6">
-      <BuiltOn walks="BDC data products feed the 360 apps whose tables are the representations of the governed Enterprise concepts." />
+      <BuiltOn walks="BDC data products feed the SAP BDC apps whose tables are the representations of the governed Enterprise concepts." />
       <div className="rounded-xl border border-sky-200 bg-gradient-to-br from-sky-50 to-indigo-50 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="max-w-4xl">
@@ -132,7 +132,7 @@ export default function EntLineage() {
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
           {[
-            ["360 apps", data.counts.modules],
+            ["SAP BDC apps", data.counts.modules],
             ["SAP BDC data products", data.counts.bdcProducts],
             ["Upstream sources", data.counts.sources],
             ["360 objects read", data.counts.appObjects],
@@ -146,7 +146,7 @@ export default function EntLineage() {
         </div>
       </div>
 
-      <Panel title="Medallion Lineage — SAP BDC → 360 apps → Enterprise Ontology → Application">
+      <Panel title="Medallion Lineage — SAP BDC → SAP BDC apps → Enterprise Ontology → Application">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-stretch">
           {strip.map((layer, i) => (
             <div key={layer.name} className="flex min-w-0 flex-1 items-stretch gap-2">
@@ -177,7 +177,7 @@ export default function EntLineage() {
         </div>
       </Panel>
 
-      <Panel title="What each 360 app contributes">
+      <Panel title="What each SAP BDC app contributes">
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {modules.map((m) => {
             const objs = [...new Set(m.products.map((r: any) => r.appObject))] as string[];

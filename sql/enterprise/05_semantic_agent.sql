@@ -23,8 +23,8 @@ CREATE OR REPLACE SEMANTIC VIEW SEMANTIC.SAP_ENTERPRISE_360
   FACTS (
     COMPANY.REVENUE_USD AS REVENUE_USD COMMENT = 'Finance revenue in USD.',
     COMPANY.NET_INCOME_USD AS NET_INCOME_USD COMMENT = 'Finance net income in USD.',
-    COMPANY.SPEND_USD AS SPEND_USD COMMENT = 'Spend 360 purchase spend in USD.',
-    COMPANY.HEADCOUNT AS HEADCOUNT COMMENT = 'People 360 headcount.',
+    COMPANY.SPEND_USD AS SPEND_USD COMMENT = 'Spend purchase spend in USD.',
+    COMPANY.HEADCOUNT AS HEADCOUNT COMMENT = 'People headcount.',
     COMPANY.SALARY_COST_USD AS SALARY_COST_USD COMMENT = 'Annual salary cost of active employees, USD.',
     COMPANY.AR_OVERDUE_USD AS AR_OVERDUE_USD COMMENT = 'Working Capital overdue receivables, latest month, USD.',
     COMPANY.LATE_COST_USD AS LATE_COST_USD COMMENT = 'Supply Chain late-delivery cost at the company''s plants.',
@@ -56,12 +56,12 @@ CREATE OR REPLACE SEMANTIC VIEW SEMANTIC.SAP_ENTERPRISE_360
     CROSSWALK.ENTITY AS ENTITY, CROSSWALK.MODULE AS MODULE, CROSSWALK.LOCAL_ID AS LOCAL_ID,
     CROSSWALK.LOCAL_NAME AS LOCAL_NAME, CROSSWALK.GOLDEN_ID AS GOLDEN_ID, CROSSWALK.MATCH_METHOD AS MATCH_METHOD
   )
-  COMMENT = 'Master enterprise view across Finance, Sales, People, Spend, Working Capital and Supply Chain 360, conformed by golden records.'
+  COMMENT = 'Master enterprise view across Finance, Sales, People, Spend, Working Capital and Supply Chain, conformed by golden records.'
   AI_SQL_GENERATION 'Use COMPANY for legal-entity questions (P&L, working capital, headcount, spend, OTIF, operating rate). Use CUSTOMER and SUPPLIER for cross-app 360 questions about one counterparty. Use QUALITY_EXPOSURE to connect supplier quality to customer order value. Use CROSSWALK to explain how app records map to golden records. All money is USD at company planning rates. Customer and supplier identities come from a demo crosswalk; say so when it matters.';
 
 CREATE OR REPLACE AGENT AGENTS.SAP_ENTERPRISE_ANALYST
-WITH PROFILE = '{"display_name":"SAP Enterprise 360 Analyst","color":"purple"}'
-COMMENT = 'Cross-domain analyst over the enterprise master ontology (six SAP BDC 360 apps).'
+WITH PROFILE = '{"display_name":"SAP Enterprise Analyst","color":"purple"}'
+COMMENT = 'Cross-domain analyst over the enterprise master ontology (six SAP BDC apps).'
 FROM SPECIFICATION $$
 {
   "models": {"orchestration": "auto"},

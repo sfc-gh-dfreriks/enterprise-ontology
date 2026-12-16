@@ -85,7 +85,7 @@ export default function EntImpact({ onNavigate }: { onNavigate: (p: string) => v
                 <tr key={id} className={`border-t border-slate-100 ${h.hop === step.hop ? "bg-sky-50" : ""}`}>
                   <td className="py-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: hopColor(h.hop) }} /> {h.hop}</td>
                   <td className="font-semibold text-slate-800">{n.name}{spof.has(id) && <span className="ml-1 rounded bg-yellow-100 px-1 text-[10px] text-yellow-800">single point of failure</span>}</td>
-                  <td className="text-slate-500">{n.type === "LegalEntity" ? "legal entity" : n.type === "App" ? "360 app" : n.type.toLowerCase()}</td>
+                  <td className="text-slate-500">{n.type === "LegalEntity" ? "legal entity" : n.type === "App" ? "SAP BDC app" : n.type.toLowerCase()}</td>
                   <td className="text-right tabular-nums">{h.valueUsd ? fmt(h.valueUsd) : "—"}</td>
                   <td className="text-right tabular-nums">{h.daysToImpact == null ? "—" : `day ${h.daysToImpact}`}</td>
                   <td className="pl-3 text-slate-500">{h.note}</td>
@@ -95,7 +95,7 @@ export default function EntImpact({ onNavigate }: { onNavigate: (p: string) => v
           </tbody>
         </table>
       </Panel>
-      <Caveat>{imp.geoNote} Timing uses each plant's minimum days of inventory (Supply Chain 360). {a.result.assumptions.join(" ")}</Caveat>
+      <Caveat>{imp.geoNote} Timing uses each plant's minimum days of inventory (Supply Chain). {a.result.assumptions.join(" ")}</Caveat>
     </div>
   );
 }

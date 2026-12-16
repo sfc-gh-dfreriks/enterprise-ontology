@@ -66,7 +66,7 @@ def lineage_rows():
             for m in LIN["modules"]]
 
 
-LIN_HEAD = ["360 app", "SAP BDC data products", "Objects read", "Provenance"]
+LIN_HEAD = ["SAP BDC app", "SAP BDC data products", "Objects read", "Provenance"]
 
 
 USE_CASES = [
@@ -113,9 +113,9 @@ def eight_numbers():
         (f"{n(F['crosswalk_records'])} records → {F['golden_customers'] + F['golden_suppliers'] + F['golden_companies']} golden",
          f"{F['golden_customers']} customers, {F['golden_suppliers']} suppliers and {F['golden_companies']} legal entities conformed across apps"),
         (f"{F['four_app_customers']} customers in 4 apps", "Finance, Sales, Working Capital and Supply Chain see the same account"),
-        (money(F["revenue_usd"]), f"revenue across {F['golden_companies']} legal entities (Finance 360, USD)"),
+        (money(F["revenue_usd"]), f"revenue across {F['golden_companies']} legal entities (Finance, USD)"),
         (f"{pct(us['otif_pct'])} OTIF", f"US Operations — the weakest entity; {money(us['late_cost_usd'])} late cost"),
-        (f"{LIN['counts']['bdcProducts']} SAP BDC data products", f"traced through the six 360 apps into the ontology ({LIN['counts']['appObjects']} app objects read)"),
+        (f"{LIN['counts']['bdcProducts']} SAP BDC data products", f"traced through the six SAP BDC apps into the ontology ({LIN['counts']['appObjects']} app objects read)"),
         (f"{100 * top['mitigation']['protected'] / top['mitigation']['at_risk']:.0f}% protected",
          f"of {money(top['mitigation']['at_risk'])} at risk when the top supplier fails — the rest cannot be rerouted"),
     ]
@@ -142,7 +142,7 @@ def caveats():
         ("Currency.", "Money is USD at the Working Capital planning rates (" +
          ", ".join(f"{r['currency']} {float(r['rate_to_usd']):g}" for r in F["fx"]) +
          "). Sales order value counts USD orders only."),
-        ("Scale between apps.", "Sales 360 order values come from the BDC demo tenant and are far larger than the Supply Chain demo "
+        ("Scale between apps.", "Sales order values come from the BDC demo tenant and are far larger than the Supply Chain demo "
          "orders. Compare within an app, not across."),
         ("Company mapping.", "Supply Chain plants carry company codes 1000/2000/3000; they are mapped to US, EU and Japan "
          "Operations by region. On the maps each legal entity sits at its first plant."),
@@ -150,9 +150,9 @@ def caveats():
          "APAC copies keep serving the exported snapshot (data/ent_business_ontology.json); their instance data is "
          "parity-checked against US, the governed graph is not replicated. For the same reason the agent's "
          "ontology search runs in US only."),
-        ("Demo enrichment.", "Some 360 inputs are demo enrichment or CRM export rather than an SAP BDC data product; "
+        ("Demo enrichment.", "Some SAP BDC inputs are demo enrichment or CRM export rather than an SAP BDC data product; "
          "BDC Lineage labels each one."),
-        ("Mitigation.", "Reroutes, stock cover and capacity come from Supply Chain 360 data and are planning grade. Second source, "
+        ("Mitigation.", "Reroutes, stock cover and capacity come from Supply Chain data and are planning grade. Second source, "
          "hedging, insurance and re-sale are labelled assumptions you set."),
     ]
 
@@ -173,7 +173,7 @@ def write_markdown():
                       pct(c["otif_pct"]), money(c["late_cost_usd"])] for c in F["companies"]])
     (ROOT / "README.md").write_text(f"""# SAP Enterprise Ontology
 
-A **master ontology over six SAP BDC 360 applications** — Finance, Sales, People, Spend, Working Capital and
+A **master ontology over six SAP BDC applications** — Finance, Sales, People, Spend, Working Capital and
 Supply Chain. Golden legal entities, customers and suppliers conform each app's local records, so one question
 can cross all six apps in a single traversal — and one shock can be traced, graded and mitigated across all six.
 
@@ -256,14 +256,14 @@ failure) is embedded below it.
 
 ## SAP BDC lineage
 
-The **BDC Lineage** page traces every SAP BDC data product through the 360 app that curates it into the enterprise
+The **BDC Lineage** page traces every SAP BDC data product through the SAP BDC app that curates it into the enterprise
 objects that read it, from Snowflake's own dependency graph (`tools/export_lineage.py`).
 
 {md_table(LIN_HEAD, lineage_rows())}
 
 ## Management use cases
 
-{md_table(["Role", "Question no single 360 app can answer"], [list(u) for u in USE_CASES])}
+{md_table(["Role", "Question no single SAP BDC app can answer"], [list(u) for u in USE_CASES])}
 
 ## Presales kit
 
@@ -319,7 +319,7 @@ agent still exist in Snowflake but the app no longer reads them.
 
     (docs / "01-concepts.md").write_text(f"""# 1. Concepts
 
-**Why a master ontology.** Each 360 app answers its own domain well and nothing across domains: Spend knows a
+**Why a master ontology.** Each SAP BDC app answers its own domain well and nothing across domains: Spend knows a
 supplier's spend, Working Capital its payables, Supply Chain its lots — but none knows they are the same supplier.
 The master ontology adds one shared vocabulary and one identity per real-world party.
 
@@ -366,7 +366,7 @@ SAP_ENTERPRISE_ONTOLOGY
   CORE       KG_NODE / KG_EDGE (instances), VW_ONT_* class views ({len(BO['new_class_views'])} new for the Business Ontology)
   XWALK      GOLDEN_COMPANY / CUSTOMER / SUPPLIER / DEPARTMENT, *_MEMBER, V_CROSSWALK
   ANALYTICS  DT_COMPANY_360, DT_CUSTOMER_360, DT_SUPPLIER_360   ({F['dynamic_tables']} dynamic tables, 1-day lag)
-  SCENARIO   V_GEO, V_FLOW, V_PLANT_CAPACITY, V_PLANT_BUFFER, V_SUBSTITUTION   (from Supply Chain 360 tables)
+  SCENARIO   V_GEO, V_FLOW, V_PLANT_CAPACITY, V_PLANT_BUFFER, V_SUBSTITUTION   (from Supply Chain tables)
         │  represented by
 Snowflake Business Ontology ({BO['account']})
   {BO['domain']} (+ {', '.join(d.split('.', 1)[1] for d in BO['subdomains'])})   {BO['owned']} concepts
@@ -406,7 +406,7 @@ serials → orders → golden customer, reduced to one row per (supplier, order)
 | Facts | `sql/enterprise/03_facts.sql` | dynamic tables; lag must be ≥ the 1-day upstream lag |
 | Graph | `sql/enterprise/04_kg_load.sql` | truncate-and-reload, idempotent |
 | Semantic view + agent | `sql/enterprise/05_semantic_agent.sql` | still deployed; the app no longer uses Cortex Analyst |
-| Scenario network | `sql/enterprise/06_scenario_network.sql` | geography, capacity, buffers, capability — Supply Chain 360 tables only |
+| Scenario network | `sql/enterprise/06_scenario_network.sql` | geography, capacity, buffers, capability — Supply Chain tables only |
 | Class views | `sql/enterprise/07_business_ontology_views.sql` | {len(BO['new_class_views'])} `VW_ONT_*` views the Business Ontology represents: {', '.join(BO['new_class_views'])} |
 | Agent ontology search | `{AG['sql']}` | adds `business_ontology` search, read-only ontology reads and the Analyst warehouse to `{AG['agent']}` (US only); `tools/export_agent_search.py` → `client/src/data/agent_search.json` |
 | Governed ontology | Business Ontology on `{BO['account']}` | {BO['domain']} domain + subdomains; reuses Supply Chain concepts |
@@ -472,7 +472,7 @@ runs the scenario, plus its own Ask Cortex.
 
 `client/src/lib/entImpact.ts` builds on the scenario result, so every figure reconciles to the Studio.
 
-- **Impact Map** — the same propagation as nodes and hops. Plants, suppliers and customers are placed at their Supply Chain 360
+- **Impact Map** — the same propagation as nodes and hops. Plants, suppliers and customers are placed at their Supply Chain
   addresses; legal entities at their first plant (an assumption). Timing uses each plant's minimum days of inventory.
 - **Risk outcome** (embedded below Mitigation & Recovery; a separate page until November 2026) — each app graded against its own base (Low < 1%, Moderate 1–5%, High 5–15%, Critical ≥ 15%), a
   time-to-impact view, single points of failure (single-source suppliers, sole-maker plants) and a register. Inherent
@@ -490,7 +490,7 @@ lost, reroutes stay within free hours and capable plants, and mitigation never r
 """)
     (docs / "06-bdc-lineage.md").write_text(f"""# 6. SAP BDC lineage
 
-The enterprise ontology never reads an SAP BDC data product directly. Each product flows into the 360 app that curates it
+The enterprise ontology never reads an SAP BDC data product directly. Each product flows into the SAP BDC app that curates it
 (L0 data product → L1 `SAP_BDC_L1` → L2 gold), and the enterprise layer reads those gold objects. The *BDC Lineage* page,
 and this table, come from `tools/export_lineage.py`, which parses `sql/enterprise/*.sql` and walks Snowflake's
 `ACCOUNT_USAGE.OBJECT_DEPENDENCIES` to each terminal source (traced {LIN['generated_at'][:10]}).
@@ -534,8 +534,8 @@ def caveat_block(d):
 
 
 def doc_start_here():
-    d = new_doc("SAP Enterprise Ontology — Start Here", "Presales kit: a governed Snowflake Business Ontology across six SAP BDC 360 apps")
-    callout(d, "In one line.", "Six 360 apps, one ontology: the same supplier, customer and company seen through Finance, "
+    d = new_doc("SAP Enterprise Ontology — Start Here", "Presales kit: a governed Snowflake Business Ontology across six SAP BDC apps")
+    callout(d, "In one line.", "Six SAP BDC apps, one ontology: the same supplier, customer and company seen through Finance, "
             "Sales, People, Spend, Working Capital and Supply Chain at once — and Cortex reasoning across all of them.")
     h2(d, "The demo in eight numbers")
     eight_table(d)
@@ -556,9 +556,9 @@ def doc_start_here():
 
 
 def doc_management():
-    d = new_doc("Management Summary", "Why a master ontology over the 360 apps, and what it shows")
+    d = new_doc("Management Summary", "Why a master ontology over the SAP BDC apps, and what it shows")
     h2(d, "The problem")
-    body(d, "Each SAP BDC 360 app answers its own domain. None can say that the supplier with the most open payables is "
+    body(d, "Each SAP BDC app answers its own domain. None can say that the supplier with the most open payables is "
             "also the one whose deviating lots sit in a top customer's orders — because each app holds its own copy of "
             "that supplier, under its own key.")
     h2(d, "What we built")
@@ -569,7 +569,7 @@ def doc_management():
               f"{F['golden_suppliers']} suppliers, {F['golden_departments']} departments, resolving {n(F['crosswalk_records'])} app records.",
               f"A knowledge graph of {n(F['kg_nodes'])} nodes and {n(F['kg_edges'])} edges with {F['dangling_edges']} dangling edges.",
               "Cross-app 360 facts deployed identically in US, EU and APAC (Business Ontology itself: US only, private preview).",
-              f"Lineage from {LIN['counts']['bdcProducts']} SAP BDC data products through the 360 apps into the ontology.",
+              f"Lineage from {LIN['counts']['bdcProducts']} SAP BDC data products through the SAP BDC apps into the ontology.",
               "Scenario modelling that maps the ripple, grades the risk per app and plans the mitigation.",
               f"An app with {len(F['enterprise_pages'])} enterprise pages and grounded Ask Cortex on each."]:
         bullet(d, t)
@@ -584,7 +584,7 @@ def doc_management():
     h2(d, "Scenario modelling: one shock, six apps")
     table(d, ["Scenario", "Headline", "Apps"], scenario_rows(), [2.1, 3.6, 1.2])
     h2(d, "Impact, risk and mitigation")
-    body(d, "Every preset traced through the ontology, graded per app and mitigated with levers from Supply Chain 360 data.")
+    body(d, "Every preset traced through the ontology, graded per app and mitigated with levers from Supply Chain data.")
     table(d, MIT_HEAD, mitigation_rows(), [1.6, 0.8, 1.2, 0.9, 1.1, 1.3])
     h2(d, "Where the data comes from")
     table(d, LIN_HEAD, lineage_rows(), [1.5, 2.0, 0.9, 2.5])
@@ -619,7 +619,7 @@ PERSONAS = [
     ("CIO / Data leader", "How is this governed and how does it scale?", [
         ("Ontology", "The governed Enterprise domain and subdomains, Supply Chain concepts reused, each with its representations."),
         ("Snowflake Ontology Details", "The same graph in Snowsight: definitions, representations and the audit trail."),
-        ("BDC Lineage", "Every SAP BDC data product traced through the 360 apps into the ontology, with provenance."),
+        ("BDC Lineage", "Every SAP BDC data product traced through the SAP BDC apps into the ontology, with provenance."),
         ("Golden-Record Crosswalk", "Every local record and its match method — nothing hidden."),
     ]),
     ("CHRO", "Is headcount where the revenue and the problems are?", [
@@ -640,7 +640,7 @@ def doc_personas():
 
 def doc_quickstart():
     d = new_doc("SE Quick Start", "Positioning, the 10-minute path, questions and objections")
-    callout(d, "Positioning.", "The 360 apps answer domains. The enterprise ontology answers the business: one identity per "
+    callout(d, "Positioning.", "The SAP BDC apps answer domains. The enterprise ontology answers the business: one identity per "
             "party across apps, and AI that reasons across all of them with the evidence on screen.")
     h2(d, "10-minute path")
     for i, t in enumerate([
@@ -677,9 +677,9 @@ def doc_quickstart():
          "is not yet a governed concept. US only."],
         ["“We already have a data warehouse.”", "The warehouse has tables; the ontology adds shared meaning and identity, "
          "which is what lets Cortex answer across domains without hand-written joins."],
-        ["“Is it real-time?”", "The facts are dynamic tables on a one-day lag, matching the upstream 360 apps."],
+        ["“Is it real-time?”", "The facts are dynamic tables on a one-day lag, matching the upstream SAP BDC apps."],
         ["“Does it work outside the US?”", "Deployed in US, EU and APAC with a parity check against US."],
-        ["“Is the mitigation real?”", "Reroutes, stock cover and capacity come from Supply Chain 360 data and are checked by a test "
+        ["“Is the mitigation real?”", "Reroutes, stock cover and capacity come from Supply Chain data and are checked by a test "
          "harness; anything you set yourself is labelled as an assumption on screen."],
         ["“Where does the data come from?”", "Open BDC Lineage: each SAP BDC data product, the 360 object that curates it and "
          "the enterprise object that reads it, with honest labels for what is demo enrichment."],
@@ -696,7 +696,7 @@ def doc_architecture():
         ["CORE", f"KG_NODE / KG_EDGE (instances); VW_ONT_* class views ({len(BO['new_class_views'])} added for the Business Ontology) and exposure views"],
         ["XWALK", "GOLDEN_COMPANY / CUSTOMER / SUPPLIER / DEPARTMENT, *_MEMBER tables, V_CROSSWALK"],
         ["ANALYTICS", f"DT_COMPANY_360, DT_CUSTOMER_360, DT_SUPPLIER_360 ({F['dynamic_tables']} dynamic tables)"],
-        ["SCENARIO", f"V_GEO, V_FLOW, V_PLANT_CAPACITY, V_PLANT_BUFFER, V_SUBSTITUTION ({F['scenario_views']} views over Supply Chain 360)"],
+        ["SCENARIO", f"V_GEO, V_FLOW, V_PLANT_CAPACITY, V_PLANT_BUFFER, V_SUBSTITUTION ({F['scenario_views']} views over Supply Chain)"],
         ["Business Ontology", f"{BO['domain']} + {len(BO['subdomains'])} subdomains on {BO['account']}; Supply Chain concepts reused"],
         ["SEMANTIC / AGENTS", "SAP_ENTERPRISE_360 and SAP_ENTERPRISE_ANALYST still deployed; the app does not call them. "
          "The agent now searches the Business Ontology (US only)"],

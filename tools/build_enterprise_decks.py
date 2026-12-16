@@ -5,7 +5,7 @@
   SAP_Enterprise_Ontology_Demo.pptx  one slide per app page, from live screenshots
 
 Figures come from /tmp/enterprise_facts.json, screenshots from /tmp/enterprise_shots.
-Layout helpers are copied from the People 360 deck builder so the kits read as a set.
+Layout helpers are copied from the People deck builder so the kits read as a set.
 
     python3 tools/enterprise_facts.py && python3 tools/build_enterprise_decks.py
 """
@@ -126,18 +126,18 @@ def shot(sid):
 def s01_title(prs):
     s = prs.slides.add_slide(prs.slide_layouts[0])
     set_ph(s, 0, "SAP Enterprise Ontology")
-    set_ph(s, 1, "One ontology across all six SAP BDC 360 apps")
-    banner(s, 3.2, [("Six SAP BDC 360 apps. One identity per customer, supplier and company.", 16, True, WHITE, 4),
+    set_ph(s, 1, "One ontology across all six SAP BDC apps")
+    banner(s, 3.2, [("Six SAP BDC apps. One identity per customer, supplier and company.", 16, True, WHITE, 4),
                     ("Lineage from SAP BDC data products, scenario impact and mitigation — in US, EU and APAC.", 11, False, WHITE, 0)], h=0.95)
     return s
 
 
 def s02_problem(prs):
-    s = content(prs, "Each 360 app knows its own copy of the supplier", "None of them can say it is the same supplier")
+    s = content(prs, "Each SAP BDC app knows its own copy of the supplier", "None of them can say it is the same supplier")
     top = F["top_suppliers"][0]
-    cards = [("Spend 360", f"{money(top['spend_usd'])} spend, risk score {num(top['max_risk_score'])}", SF_BLUE),
-             ("Working Capital 360", f"{money(top['ap_open_usd'])} open payables", TEAL),
-             ("Supply Chain 360", f"{num(top['deviating_lots'])} deviating component lot(s)", VIOLET)]
+    cards = [("Spend", f"{money(top['spend_usd'])} spend, risk score {num(top['max_risk_score'])}", SF_BLUE),
+             ("Working Capital", f"{money(top['ap_open_usd'])} open payables", TEAL),
+             ("Supply Chain", f"{num(top['deviating_lots'])} deviating component lot(s)", VIOLET)]
     w = (FULLW - 0.4) / 3
     for i, (k, v, c) in enumerate(cards):
         card(s, LEFT + i * (w + 0.2), TOP + 0.15, w, 1.55, k, [(top["supplier"], 13, True, DK1, 4), (v, 11, False, DK1, 0)], accent=c)
@@ -257,7 +257,7 @@ def s06f_mitigation(prs):
 def s06g_lineage(prs):
     lin = F["lineage"]
     s = content(prs, f"{lin['counts']['bdcProducts']} SAP BDC data products, traced end to end",
-                "BDC Lineage — data product to 360 app to ontology")
+                "BDC Lineage — data product to SAP BDC app to ontology")
     picture(s, shot("lineage"), LEFT, TOP + 0.02, 6.6, 3.6)
     card(s, LEFT + 6.8, TOP + 0.05, FULLW - 6.8, 3.55, "From Snowflake's own lineage",
          [(f"{m['code']}: {', '.join(m['bdc_products']) or 'BDC-shaped tables'}", 9, False, DK1, 3) for m in lin["modules"]] +
@@ -331,7 +331,7 @@ DEMO = [("ontology", "Ontology", "The governed Enterprise domain, drawn natively
         ("customers", "Customer 360", "Golden customers across Finance, Sales, WC and Supply Chain"),
         ("suppliers", "Supplier 360", "Golden suppliers across Spend, WC, Finance and Supply Chain"),
         ("crosswalk", "Golden-Record Crosswalk", "Every local record and how it was matched"),
-        ("lineage", "BDC Lineage", "SAP BDC data products traced through the 360 apps")]
+        ("lineage", "BDC Lineage", "SAP BDC data products traced through the SAP BDC apps")]
 assert [d[1] for d in DEMO if d[0] not in ("scenario_cortex", "agent_search")] == F["enterprise_pages"], "demo deck out of sidebar order"
 
 

@@ -1,7 +1,7 @@
 -- =====================================================================
 -- SAP Enterprise Ontology — 02: golden records and member crosswalk
 --
--- The six 360 apps were built from different SAP BDC demo tenants and share
+-- The six SAP BDC apps were built from different SAP BDC demo tenants and share
 -- no customer or supplier keys. This crosswalk resolves each app's local
 -- records to one golden record, deterministically (rank-based), so the same
 -- build always produces the same mapping. It is DEMO ENRICHMENT: a real

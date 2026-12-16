@@ -1,6 +1,6 @@
 # SAP Enterprise Ontology
 
-A **master ontology over six SAP BDC 360 applications** — Finance, Sales, People, Spend, Working Capital and
+A **master ontology over six SAP BDC applications** — Finance, Sales, People, Spend, Working Capital and
 Supply Chain. Golden legal entities, customers and suppliers conform each app's local records, so one question
 can cross all six apps in a single traversal — and one shock can be traced, graded and mitigated across all six.
 
@@ -21,9 +21,9 @@ can cross all six apps in a single traversal — and one shock can be traced, gr
 | 1,928 nodes / 3,790 edges | knowledge graph, 0 dangling edges |
 | 474 records → 48 golden | 20 customers, 25 suppliers and 3 legal entities conformed across apps |
 | 8 customers in 4 apps | Finance, Sales, Working Capital and Supply Chain see the same account |
-| $44.37M | revenue across 3 legal entities (Finance 360, USD) |
+| $44.37M | revenue across 3 legal entities (Finance, USD) |
 | 64.8% OTIF | US Operations — the weakest entity; $3.62M late cost |
-| 6 SAP BDC data products | traced through the six 360 apps into the ontology (27 app objects read) |
+| 6 SAP BDC data products | traced through the six SAP BDC apps into the ontology (27 app objects read) |
 | 55% protected | of $15.89M at risk when the top supplier fails — the rest cannot be rerouted |
 
 ## Legal entities across every app
@@ -131,21 +131,21 @@ failure) is embedded below it.
 
 ## SAP BDC lineage
 
-The **BDC Lineage** page traces every SAP BDC data product through the 360 app that curates it into the enterprise
+The **BDC Lineage** page traces every SAP BDC data product through the SAP BDC app that curates it into the enterprise
 objects that read it, from Snowflake's own dependency graph (`tools/export_lineage.py`).
 
-| 360 app | SAP BDC data products | Objects read | Provenance |
+| SAP BDC app | SAP BDC data products | Objects read | Provenance |
 |---|---|---|---|
-| SAP BDC Finance 360 | Cost Center, Entry View Journal Entry, Supplier Invoice | 4 | Demo enrichment generated in the app build (not in the standard products); SAP BDC data product |
-| SAP BDC Sales 360 | Sales Orders — Sales Order | 3 | SAP BDC data product, landed as an L1 table; SAP CRM / Sales Cloud export (no BDC share in this account) |
-| SAP BDC People 360 | Core Workforce Data | 1 | SAP BDC data product |
-| SAP BDC Spend 360 | Purchase Order | 2 | Demo enrichment generated in the app build (not in the standard products); SAP BDC data product |
-| SAP BDC Working Capital 360 | Entry View Journal Entry | 6 | Demo enrichment generated in the app build (not in the standard products); SAP BDC data product |
-| SAP BDC Supply Chain 360 | — (BDC-shaped tables) | 11 | BDC-shaped native table following the SAP standard data product; Demo enrichment keyed to SAP master data (no BDC standard product); Supply Chain 360 knowledge graph (SCM customer and supplier identities) |
+| SAP BDC Finance | Cost Center, Entry View Journal Entry, Supplier Invoice | 4 | Demo enrichment generated in the app build (not in the standard products); SAP BDC data product |
+| SAP BDC Sales | Sales Orders — Sales Order | 3 | SAP BDC data product, landed as an L1 table; SAP CRM / Sales Cloud export (no BDC share in this account) |
+| SAP BDC People | Core Workforce Data | 1 | SAP BDC data product |
+| SAP BDC Spend | Purchase Order | 2 | Demo enrichment generated in the app build (not in the standard products); SAP BDC data product |
+| SAP BDC Working Capital | Entry View Journal Entry | 6 | Demo enrichment generated in the app build (not in the standard products); SAP BDC data product |
+| SAP BDC Supply Chain | — (BDC-shaped tables) | 11 | BDC-shaped native table following the SAP standard data product; Demo enrichment keyed to SAP master data (no BDC standard product); Supply Chain knowledge graph (SCM customer and supplier identities) |
 
 ## Management use cases
 
-| Role | Question no single 360 app can answer |
+| Role | Question no single SAP BDC app can answer |
 |---|---|
 | CEO / CFO | Which legal entity is weakest across finance, cash, people and delivery? |
 | CPO | Which supplier is cheap to buy from but expensive to depend on? |
@@ -202,11 +202,11 @@ The tag is attribution, not enforcement, and `ACCOUNT_USAGE` lags by up to about
 
 - **Demo crosswalk.** The six apps came from different SAP BDC demo tenants and share no customer or supplier keys. Golden records come from a deterministic, rank-based crosswalk; every record carries its match method. In production this is SAP MDG or a match-merge output.
 - **Currency.** Money is USD at the Working Capital planning rates (EUR 1.08, JPY 0.0067, USD 1). Sales order value counts USD orders only.
-- **Scale between apps.** Sales 360 order values come from the BDC demo tenant and are far larger than the Supply Chain demo orders. Compare within an app, not across.
+- **Scale between apps.** Sales order values come from the BDC demo tenant and are far larger than the Supply Chain demo orders. Compare within an app, not across.
 - **Company mapping.** Supply Chain plants carry company codes 1000/2000/3000; they are mapped to US, EU and Japan Operations by region. On the maps each legal entity sits at its first plant.
 - **Private preview.** Snowflake Business Ontology is enabled on the US account only (MSB89522). The EU and APAC copies keep serving the exported snapshot (data/ent_business_ontology.json); their instance data is parity-checked against US, the governed graph is not replicated. For the same reason the agent's ontology search runs in US only.
-- **Demo enrichment.** Some 360 inputs are demo enrichment or CRM export rather than an SAP BDC data product; BDC Lineage labels each one.
-- **Mitigation.** Reroutes, stock cover and capacity come from Supply Chain 360 data and are planning grade. Second source, hedging, insurance and re-sale are labelled assumptions you set.
+- **Demo enrichment.** Some SAP BDC inputs are demo enrichment or CRM export rather than an SAP BDC data product; BDC Lineage labels each one.
+- **Mitigation.** Reroutes, stock cover and capacity come from Supply Chain data and are planning grade. Second source, hedging, insurance and re-sale are labelled assumptions you set.
 
 More: [`docs/enterprise`](docs/enterprise).
 

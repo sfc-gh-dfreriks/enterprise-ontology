@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export SAP BDC lineage for the enterprise ontology to data/enterprise_lineage.json.
 
-The 360 apps each show their own BDC lineage. The enterprise ontology sits one
-layer higher: it reads the 360 apps' curated objects, not the BDC data products
+The SAP BDC apps each show their own BDC lineage. The enterprise ontology sits one
+layer higher: it reads the SAP BDC apps' curated objects, not the BDC data products
 directly. So its lineage is the 360 lineages, cut down to the objects it actually
 reads, with the enterprise layer on top. Nothing here is hand-listed except the
 hops Snowflake cannot see.
@@ -22,7 +22,7 @@ data product). They are flagged `declared: true` and the page says so.
     python3 tools/export_lineage.py [connection]   (default dfreriksdemo)
 
 ACCOUNT_USAGE.OBJECT_DEPENDENCIES lags by up to three hours, so run this after the
-360 apps' objects have been stable for a while, not straight after a redeploy.
+SAP BDC apps' objects have been stable for a while, not straight after a redeploy.
 """
 import json
 import os
@@ -41,15 +41,15 @@ OUT = ROOT / "data" / "enterprise_lineage.json"
 ENT = "SAP_ENTERPRISE_ONTOLOGY"
 
 MODULES = {
-    "SAP_FINANCE_360": ("FIN", "SAP BDC Finance 360"),
-    "SAP_SALES_360": ("SAL", "SAP BDC Sales 360"),
-    "SAP_PEOPLE_360": ("PPL", "SAP BDC People 360"),
-    "SAP_SPEND_360": ("SPD", "SAP BDC Spend 360"),
-    "SAP_WORKING_CAPITAL_360": ("WCP", "SAP BDC Working Capital 360"),
-    "SAP_SUPPLY_CHAIN": ("SCM", "SAP BDC Supply Chain 360"),
+    "SAP_FINANCE_360": ("FIN", "SAP BDC Finance"),
+    "SAP_SALES_360": ("SAL", "SAP BDC Sales"),
+    "SAP_PEOPLE_360": ("PPL", "SAP BDC People"),
+    "SAP_SPEND_360": ("SPD", "SAP BDC Spend"),
+    "SAP_WORKING_CAPITAL_360": ("WCP", "SAP BDC Working Capital"),
+    "SAP_SUPPLY_CHAIN": ("SCM", "SAP BDC Supply Chain"),
 }
 
-# SAP source system per BDC data product database — matches the 360 apps' own lineage pages.
+# SAP source system per BDC data product database — matches the SAP BDC apps' own lineage pages.
 SAP_SYSTEM = {
     "SAP_BDC_DEMO_ENTRY_VIEW_JOURNAL_ENTRY": "S/4HANA Finance",
     "SAP_BDC_DEMO_SUPPLIER_INVOICE": "S/4HANA Finance",
@@ -68,7 +68,7 @@ DECLARED_UPSTREAM = {
 
 
 def classify(fqn):
-    """Provenance of a terminal source, in the 360 apps' own words."""
+    """Provenance of a terminal source, in the SAP BDC apps' own words."""
     db, sc, nm = fqn.split(".")
     if fqn in DECLARED_UPSTREAM:
         return "bdc-landed", "SAP BDC data product, landed as an L1 table"
@@ -77,7 +77,7 @@ def classify(fqn):
     if db == "SAP_SALES_360" and sc == "SAP_BDC_L1":
         return "crm-export", "SAP CRM / Sales Cloud export (no BDC share in this account)"
     if db == "SAP_SUPPLY_CHAIN" and sc == "ONTOLOGY":
-        return "kg", "Supply Chain 360 knowledge graph (SCM customer and supplier identities)"
+        return "kg", "Supply Chain knowledge graph (SCM customer and supplier identities)"
     if db == "SAP_SUPPLY_CHAIN" and sc == "OPS_EXT":
         return "demo", "Demo enrichment keyed to SAP master data (no BDC standard product)"
     if db == "SAP_SUPPLY_CHAIN":
@@ -262,7 +262,7 @@ def main():
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "sourceSystems": sorted({r["sapSystem"] for r in rows.values() if r["sapSystem"]}),
         "summary": (
-            "SAP BDC data products flow into each 360 app's own medallion (L0 data product → L1 curated → L2 "
+            "SAP BDC data products flow into each SAP BDC app's own medallion (L0 data product → L1 curated → L2 "
             "dynamic tables). The enterprise ontology reads those 360 gold objects — never the data products "
             "directly — conforms them to golden legal entities, customers and suppliers, and serves the result "
             "through the enterprise semantic view and the SAP Enterprise Analyst agent."),
@@ -286,11 +286,11 @@ def main():
         "enterprise": enterprise,
         "notes": {
             "databases": ("The SAP_BDC_* databases hold SAP BDC standard data product content. In this demo account "
-                          "they are standard databases rather than catalog-linked BDC Connect shares; the 360 apps "
+                          "they are standard databases rather than catalog-linked BDC Connect shares; the SAP BDC apps "
                           "read them through SAP_BDC_L1 passthrough views exactly as they would a share."),
             "declared": ("Rows marked 'declared' are data loads Snowflake keeps no dependency record for (a table "
                          "landed from a data product); every other hop is read from OBJECT_DEPENDENCIES."),
-            "supply_chain": ("Supply Chain 360's L0 objects are BDC-shaped native tables, and its operations "
+            "supply_chain": ("Supply Chain's L0 objects are BDC-shaped native tables, and its operations "
                              "objects (OPS_EXT) are demo enrichment. Its knowledge graph supplies the Supply Chain "
                              "customer and supplier identities that seed the golden-record crosswalk."),
             "sales": "Sales CRM opportunities and customers come from a CRM / Sales Cloud export, not a BDC share.",

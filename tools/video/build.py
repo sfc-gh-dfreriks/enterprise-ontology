@@ -234,7 +234,7 @@ def end_card(path):
     d.text((90, 330), "Explore it yourself", font=_font(44, True), fill=WHITE)
     rows = [("Live application", "sfc-gh-dfreriks.github.io/enterprise-ontology"),
             ("Source and documentation", "github.com/sfc-gh-dfreriks/enterprise-ontology"),
-            ("Built on", "Snowflake Business Ontology · six SAP BDC 360 apps · Cortex AI")]
+            ("Built on", "Snowflake Business Ontology · six SAP BDC apps · Cortex AI")]
     y = 420
     for k, v in rows:
         d.text((90, y), k, font=_font(15), fill=DIM)

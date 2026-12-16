@@ -4,7 +4,7 @@
  * Pure and deterministic: the same inputs give the same result in the live app, the
  * public static build and the Ask Cortex facts (the client posts the result it shows).
  *
- * The six 360 apps run at different scales (Supply Chain ships ~$4M a week from a
+ * The six SAP BDC apps run at different scales (Supply Chain ships ~$4M a week from a
  * plant; Working Capital books ~$0.5M of revenue a month per company), so dollars are
  * never added across apps. A shock is propagated as a SHARE through golden-record
  * edges — the share of a company's or customer's activity that is hit — and each app
@@ -278,7 +278,7 @@ export function runScenario(d: EntData, s: Scenario): ScenarioResult {
         { module: "WCP", metric: "Cash released", baseline: null, scenario: null, delta: cash, unit: "usd", note: "monthly purchases/30 × DPO days + revenue/30 × DSO days" },
         ...companies.map((c) => ({ module: "WCP" as Mod, metric: `CCC — ${c.company}`, baseline: c.ccc, scenario: c.cccNew, delta: (c.cccNew ?? 0) - (c.ccc ?? 0), unit: "days" as const, note: "latest Working Capital month" })),
         { module: "SPD", metric: "Suppliers with risk ≥ 80 still owed", baseline: null, scenario: null,
-          delta: d.suppliers.filter((x) => nz(x.max_risk_score) >= 80 && nz(x.ap_open_usd) > 0).length, unit: "count", note: "Spend 360 risk score" },
+          delta: d.suppliers.filter((x) => nz(x.max_risk_score) >= 80 && nz(x.ap_open_usd) > 0).length, unit: "count", note: "Spend risk score" },
         { module: "SCM", metric: "Squeezed suppliers holding critical components", baseline: null, scenario: null,
           delta: squeezed.filter((q) => q.note.includes("critical")).length, unit: "count", note: "Supply Chain component cover" },
       ],
@@ -301,7 +301,7 @@ export function runScenario(d: EntData, s: Scenario): ScenarioResult {
                { label: "Revenue / employee", value: rev / Math.max(1, newHc), unit: "usd", module: "FIN" },
                { label: "Plant OTIF today", value: nz(c?.otif_pct), unit: "pct", module: "SCM" }],
     effects: [
-      { module: "PPL", metric: "Headcount", baseline: hc, scenario: newHc, delta: newHc - hc, unit: "count", note: "People 360" },
+      { module: "PPL", metric: "Headcount", baseline: hc, scenario: newHc, delta: newHc - hc, unit: "count", note: "People" },
       { module: "PPL", metric: "Payroll (annual)", baseline: sal, scenario: sal * (1 + f), delta: f * sal, unit: "usd", note: "active salaries" },
       { module: "FIN", metric: "Revenue per employee", baseline: rev / Math.max(1, hc), scenario: rev / Math.max(1, newHc), delta: rev / Math.max(1, newHc) - rev / Math.max(1, hc), unit: "usd", note: "Finance revenue held constant" },
       { module: "SCM", metric: "OTIF at the company's plants", baseline: nz(c?.otif_pct), scenario: null, delta: 0, unit: "pct", note: "not modelled — flagged when already below 75%" },

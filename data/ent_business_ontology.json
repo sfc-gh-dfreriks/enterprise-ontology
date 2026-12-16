@@ -28,7 +28,7 @@
    "domain": "Enterprise.Working Capital",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A payable item in Working Capital 360: money a Legal Entity owes a Supplier. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A payable item in Working Capital: money a Legal Entity owes a Supplier. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "APInvoice",
    "edges": [
@@ -74,7 +74,7 @@
    "domain": "Enterprise.Working Capital",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A receivable item in Working Capital 360: money a Customer owes a Legal Entity. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A receivable item in Working Capital: money a Customer owes a Legal Entity. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "ARInvoice",
    "edges": [
@@ -176,7 +176,7 @@
    "domain": "Enterprise.Finance",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A Finance 360 cost center that collects expense. A kind of Org Unit. In the enterprise model: a Department is funded by Cost Centers. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A Finance cost center that collects expense. A kind of Org Unit. In the enterprise model: a Department is funded by Cost Centers. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "CostCenter",
    "edges": [
@@ -313,7 +313,7 @@
    "domain": "Enterprise",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A conformed department, joining People 360 departments to Finance 360 cost centers. A kind of Org Unit. In the enterprise model: an Employee is in a Department, and a Department is funded by Cost Centers. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A conformed department, joining People departments to Finance cost centers. A kind of Org Unit. In the enterprise model: an Employee is in a Department, and a Department is funded by Cost Centers. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "Department",
    "edges": [
@@ -372,7 +372,7 @@
    "domain": "Enterprise.People",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A worker in the People 360 workforce. A kind of Party. In the enterprise model: a Legal Entity employs an Employee, and an Employee is in a Department. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A worker in the People workforce. A kind of Party. In the enterprise model: a Legal Entity employs an Employee, and an Employee is in a Department. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "Employee",
    "edges": [
@@ -431,7 +431,7 @@
    "domain": "Enterprise.Finance",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A general ledger account in the Finance 360 chart of accounts. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A general ledger account in the Finance chart of accounts. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "GLAccount",
    "edges": [],
@@ -464,7 +464,7 @@
    "domain": "Enterprise.Finance",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A posted accounting document in Finance 360. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A posted accounting document in Finance. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "JournalEntry",
    "edges": [
@@ -602,7 +602,7 @@
    "domain": "Enterprise",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A customer record as one 360 app knows it, before conforming. Each Local Customer is the same as exactly one golden Customer and is a member of a Legal Entity. A kind of Party. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A customer record as one SAP BDC app knows it, before conforming. Each Local Customer is the same as exactly one golden Customer and is a member of a Legal Entity. A kind of Party. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "LocalCustomer",
    "edges": [
@@ -668,7 +668,7 @@
    "domain": "Enterprise",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A supplier record as one 360 app knows it, before conforming. Each Local Supplier is the same as exactly one golden Supplier. A kind of Party. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A supplier record as one SAP BDC app knows it, before conforming. Each Local Supplier is the same as exactly one golden Supplier. A kind of Party. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "LocalSupplier",
    "edges": [
@@ -808,7 +808,7 @@
    "domain": "Enterprise.Sales",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A CRM opportunity in the Sales 360 pipeline. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A CRM opportunity in the Sales pipeline. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "Opportunity",
    "edges": [
@@ -1121,7 +1121,7 @@
    "domain": "Enterprise.Finance",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A Finance 360 profit center that reports revenue and margin. A kind of Org Unit. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A Finance profit center that reports revenue and margin. A kind of Org Unit. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "ProfitCenter",
    "edges": [
@@ -1161,7 +1161,7 @@
    "domain": "Enterprise.Spend",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A purchase order line in Spend 360. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A purchase order line in Spend. A kind of Transaction. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "PurchaseOrder",
    "edges": [
@@ -1262,7 +1262,7 @@
    "domain": "Enterprise.Sales",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A Sales 360 sales organisation. A kind of Org Unit. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A Sales sales organisation. A kind of Org Unit. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "SalesOrg",
    "edges": [
@@ -1334,7 +1334,7 @@
    "domain": "Enterprise.Spend",
    "owner": "Enterprise",
    "status": "ACTIVE",
-   "description": "A procurement category in Spend 360. In the enterprise model: a Supplier is in a Spend Category. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
+   "description": "A procurement category in Spend. In the enterprise model: a Supplier is in a Spend Category. Source: Enterprise Ontology app, SAP_ENTERPRISE_ONTOLOGY.",
    "synonyms": [],
    "appClass": "SpendCategory",
    "edges": [

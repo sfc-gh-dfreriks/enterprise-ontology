@@ -9,7 +9,7 @@
   "S/4HANA Sales (SD)",
   "SAP SuccessFactors"
  ],
- "summary": "SAP BDC data products flow into each 360 app's own medallion (L0 data product \u2192 L1 curated \u2192 L2 dynamic tables). The enterprise ontology reads those 360 gold objects \u2014 never the data products directly \u2014 conforms them to golden legal entities, customers and suppliers, and serves the result through the enterprise semantic view and the SAP Enterprise Analyst agent.",
+ "summary": "SAP BDC data products flow into each SAP BDC app's own medallion (L0 data product \u2192 L1 curated \u2192 L2 dynamic tables). The enterprise ontology reads those 360 gold objects \u2014 never the data products directly \u2014 conforms them to golden legal entities, customers and suppliers, and serves the result through the enterprise semantic view and the SAP Enterprise Analyst agent.",
  "counts": {
   "modules": 6,
   "bdcProducts": 6,
@@ -117,7 +117,7 @@
  "modules": [
   {
    "code": "FIN",
-   "name": "SAP BDC Finance 360",
+   "name": "SAP BDC Finance",
    "database": "SAP_FINANCE_360",
    "products": [
     {
@@ -242,7 +242,7 @@
   },
   {
    "code": "SAL",
-   "name": "SAP BDC Sales 360",
+   "name": "SAP BDC Sales",
    "database": "SAP_SALES_360",
    "products": [
     {
@@ -316,7 +316,7 @@
   },
   {
    "code": "PPL",
-   "name": "SAP BDC People 360",
+   "name": "SAP BDC People",
    "database": "SAP_PEOPLE_360",
    "products": [
     {
@@ -350,7 +350,7 @@
   },
   {
    "code": "SPD",
-   "name": "SAP BDC Spend 360",
+   "name": "SAP BDC Spend",
    "database": "SAP_SPEND_360",
    "products": [
     {
@@ -406,7 +406,7 @@
   },
   {
    "code": "WCP",
-   "name": "SAP BDC Working Capital 360",
+   "name": "SAP BDC Working Capital",
    "database": "SAP_WORKING_CAPITAL_360",
    "products": [
     {
@@ -727,7 +727,7 @@
   },
   {
    "code": "SCM",
-   "name": "SAP BDC Supply Chain 360",
+   "name": "SAP BDC Supply Chain",
    "database": "SAP_SUPPLY_CHAIN",
    "products": [
     {
@@ -793,7 +793,7 @@
     {
      "module": "SCM",
      "provenance": "kg",
-     "provenanceLabel": "Supply Chain 360 knowledge graph (SCM customer and supplier identities)",
+     "provenanceLabel": "Supply Chain knowledge graph (SCM customer and supplier identities)",
      "sapSystem": null,
      "dataProduct": null,
      "source": "SAP_SUPPLY_CHAIN.ONTOLOGY.KG_NODE",
@@ -1634,9 +1634,9 @@
   }
  ],
  "notes": {
-  "databases": "The SAP_BDC_* databases hold SAP BDC standard data product content. In this demo account they are standard databases rather than catalog-linked BDC Connect shares; the 360 apps read them through SAP_BDC_L1 passthrough views exactly as they would a share.",
+  "databases": "The SAP_BDC_* databases hold SAP BDC standard data product content. In this demo account they are standard databases rather than catalog-linked BDC Connect shares; the SAP BDC apps read them through SAP_BDC_L1 passthrough views exactly as they would a share.",
   "declared": "Rows marked 'declared' are data loads Snowflake keeps no dependency record for (a table landed from a data product); every other hop is read from OBJECT_DEPENDENCIES.",
-  "supply_chain": "Supply Chain 360's L0 objects are BDC-shaped native tables, and its operations objects (OPS_EXT) are demo enrichment. Its knowledge graph supplies the Supply Chain customer and supplier identities that seed the golden-record crosswalk.",
+  "supply_chain": "Supply Chain's L0 objects are BDC-shaped native tables, and its operations objects (OPS_EXT) are demo enrichment. Its knowledge graph supplies the Supply Chain customer and supplier identities that seed the golden-record crosswalk.",
   "sales": "Sales CRM opportunities and customers come from a CRM / Sales Cloud export, not a BDC share."
  }
 }

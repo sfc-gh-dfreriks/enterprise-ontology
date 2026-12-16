@@ -34,7 +34,7 @@ export default function EntParty({ kind }: { kind: "customer" | "supplier" }) {
                            : ["Which suppliers are high spend and high quality risk?", "Where are we losing early-pay discounts with risky suppliers?"]} />
       </div>
       <div className="grid gap-4 md:grid-cols-3">
-        <Panel title={isC ? "Order value (Sales USD + Supply Chain)" : "Spend (Spend 360)"}>
+        <Panel title={isC ? "Order value (Sales USD + Supply Chain)" : "Spend (Spend)"}>
           <RankBars rows={rows} max={20} value={(r) => (isC ? r.order_value_usd : r.spend_usd)} label={nameOf}
             color={isC ? "#22c55e" : "#f59e0b"} onClick={(r) => setSel(idOf(r))} />
         </Panel>

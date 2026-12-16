@@ -44,7 +44,7 @@ export function Sidebar({ active, onNavigate, concepts }: {
         ))}
       </nav>
       <div className="border-t border-white/10 px-4 py-4 text-[10px] leading-tight text-sf-pale/70">
-        Built on Snowflake Business Ontology · six SAP BDC 360 apps
+        Built on Snowflake Business Ontology · six SAP BDC apps
       </div>
     </aside>
   );

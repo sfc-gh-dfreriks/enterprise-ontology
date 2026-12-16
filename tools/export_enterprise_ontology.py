@@ -181,7 +181,7 @@ def build(cur) -> dict:
                             "(the six apps share no keys). A production build would use MDG / match-merge output.",
                 "currency": "USD at company planning rates (USD 1.00, EUR 1.08, JPY 0.0067). Sales order value is "
                             "USD orders only; CRM pipeline in other currencies is converted where a rate exists.",
-                "sales_scale": "Sales 360 order values come from the SAP BDC demo tenant and are much larger than the "
+                "sales_scale": "Sales order values come from the SAP BDC demo tenant and are much larger than the "
                                "Supply Chain demo orders; compare within an app, not across.",
             }}
 

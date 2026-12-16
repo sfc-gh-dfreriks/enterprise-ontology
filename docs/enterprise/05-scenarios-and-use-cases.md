@@ -58,7 +58,7 @@ runs the scenario, plus its own Ask Cortex.
 
 `client/src/lib/entImpact.ts` builds on the scenario result, so every figure reconciles to the Studio.
 
-- **Impact Map** — the same propagation as nodes and hops. Plants, suppliers and customers are placed at their Supply Chain 360
+- **Impact Map** — the same propagation as nodes and hops. Plants, suppliers and customers are placed at their Supply Chain
   addresses; legal entities at their first plant (an assumption). Timing uses each plant's minimum days of inventory.
 - **Risk outcome** (embedded below Mitigation & Recovery; a separate page until November 2026) — each app graded against its own base (Low < 1%, Moderate 1–5%, High 5–15%, Critical ≥ 15%), a
   time-to-impact view, single points of failure (single-source suppliers, sole-maker plants) and a register. Inherent

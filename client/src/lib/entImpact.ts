@@ -19,7 +19,7 @@ import { runScenario, fmt, type EntData, type Mod, type Scenario, type ScenarioR
 export type NodeType = "Supplier" | "Plant" | "Customer" | "LegalEntity" | "Currency" | "App";
 export const APPS: Mod[] = ["FIN", "SAL", "PPL", "SPD", "WCP", "SCM"];
 export const APP_NAME: Record<Mod, string> = {
-  FIN: "Finance 360", SAL: "Sales 360", PPL: "People 360", SPD: "Spend 360", WCP: "Working Capital 360", SCM: "Supply Chain 360",
+  FIN: "Finance", SAL: "Sales", PPL: "People", SPD: "Spend", WCP: "Working Capital", SCM: "Supply Chain",
 };
 
 export interface ImpactNode { id: string; name: string; type: NodeType; lat?: number; lon?: number; city?: string; country?: string;
@@ -140,7 +140,7 @@ export function buildImpact(d: EntData, s: Scenario, r: ScenarioResult = runScen
       const sup = d.suppliers.find((x) => x.supplier_id === s.supplierId);
       hit(s.supplierId, { hop: 0, severity: 1 - s.mitigationPct / 100, valueUsd: nz(sup?.spend_usd), daysToImpact: 0, note: `stops shipping for ${weeks} weeks` });
       steps.push({ id: "h0", hop: 0, title: `${sup?.supplier ?? s.supplierId} stops shipping`,
-        narrative: `For ${weeks} weeks${s.mitigationPct ? `, with ${s.mitigationPct}% of its volume already dual-sourced` : ""}. Spend 360 shows ${fmt(nz(sup?.spend_usd))} of annual spend on this golden supplier.`,
+        narrative: `For ${weeks} weeks${s.mitigationPct ? `, with ${s.mitigationPct}% of its volume already dual-sourced` : ""}. Spend shows ${fmt(nz(sup?.spend_usd))} of annual spend on this golden supplier.`,
         nodes: [s.supplierId], links: [], kpis: [{ label: "Weeks out", value: weeks, unit: "count", module: "SCM" }, { label: "Annual spend", value: nz(sup?.spend_usd), unit: "usd", module: "SPD" }] });
       const ps = Object.keys(lostByPlant).sort((a, b) => plantLoss(b) - plantLoss(a));
       for (const p of ps) {
@@ -187,7 +187,7 @@ export function buildImpact(d: EntData, s: Scenario, r: ScenarioResult = runScen
     const upstream = s.kind === "plant" ? S.supplier_plant.filter((x) => x.plant === s.plant).map((x) => x.supplier_id) : [];
     steps.push({ id: `h${custHop}`, hop: custHop, title: `${r.customers.length} customers miss deliveries`,
       narrative: (top ? `Largest exposure: ${top.customer}, ${fmt(top.valueAtRiskUsd)} (${Math.round(100 * top.share)}% of its deliveries). ` +
-        `Sales 360 holds ${fmt(sum(r.customers.map((c) => c.pipelineAtRiskUsd)))} of open pipeline on these accounts.` : "") +
+        `Sales holds ${fmt(sum(r.customers.map((c) => c.pipelineAtRiskUsd)))} of open pipeline on these accounts.` : "") +
         (upstream.length ? ` Upstream, ${upstream.length} suppliers see their inbound to the plant pause.` : ""),
       nodes: [...r.customers.map((c) => c.customer_id), ...upstream],
       links: Object.keys(linkHits).filter((k) => k.startsWith("ship:") || (upstream.length > 0 && k.startsWith("sup:"))),
@@ -225,7 +225,7 @@ export function buildImpact(d: EntData, s: Scenario, r: ScenarioResult = runScen
   } else if (s.kind === "terms") {
     for (const c of r.companies) hit(CO(c.company_code), { hop: 0, severity: 0.25, valueUsd: c.cashUsd, daysToImpact: 0, note: `${fmt(c.cashUsd)} cash released` });
     steps.push({ id: "h0", hop: 0, title: `New terms: pay ${s.dpoDays} days later, collect ${s.dsoDays} sooner`, nodes: r.companies.map((c) => CO(c.company_code)), links: [],
-      narrative: `Working Capital 360 releases ${fmt(sum(r.companies.map((c) => c.cashUsd)))} of cash across ${r.companies.length} entities.`, kpis: r.headline.slice(0, 2) });
+      narrative: `Working Capital releases ${fmt(sum(r.companies.map((c) => c.cashUsd)))} of cash across ${r.companies.length} entities.`, kpis: r.headline.slice(0, 2) });
     const plantsHit = new Set<string>();
     for (const q of r.suppliers) {
       const sup = d.suppliers.find((x) => x.supplier_id === q.supplier_id);
@@ -244,7 +244,7 @@ export function buildImpact(d: EntData, s: Scenario, r: ScenarioResult = runScen
     for (const p of plantsHit) hit(PLT(p), { hop: 2, severity: 0.35, valueUsd: 0, daysToImpact: s.dpoDays, note: "fed by a squeezed supplier holding critical components" });
     steps.push({ id: "h2", hop: 2, title: `${plantsHit.size} plants depend on them`, nodes: [...plantsHit].map(PLT),
       links: Object.keys(linkHits).filter((k) => k.startsWith("sup:")),
-      narrative: "Supply Chain 360 component cover shows which squeezed suppliers hold critical components — paying them later puts that supply at risk.",
+      narrative: "Supply Chain component cover shows which squeezed suppliers hold critical components — paying them later puts that supply at risk.",
       kpis: [{ label: "Plants exposed", value: plantsHit.size, unit: "count", module: "SCM" }] });
     appStep(3);
   } else {
@@ -252,7 +252,7 @@ export function buildImpact(d: EntData, s: Scenario, r: ScenarioResult = runScen
     hit(CO(s.companyCode), { hop: 0, severity: clamp01(Math.abs(s.pct) / 20), valueUsd: Math.abs(nz(c?.salary_cost_usd) * s.pct / 100), daysToImpact: 0,
       note: `${s.pct > 0 ? "+" : ""}${s.pct}% headcount` });
     steps.push({ id: "h0", hop: 0, title: `${c?.company} changes headcount ${s.pct > 0 ? "+" : ""}${s.pct}%`, nodes: [CO(s.companyCode)], links: [],
-      narrative: `People 360: ${Math.round(nz(c?.headcount))} employees, ${fmt(nz(c?.salary_cost_usd))} payroll.`, kpis: r.headline.slice(0, 2) });
+      narrative: `People: ${Math.round(nz(c?.headcount))} employees, ${fmt(nz(c?.salary_cost_usd))} payroll.`, kpis: r.headline.slice(0, 2) });
     const ps = S.plants.filter((p) => p.company_code === s.companyCode);
     for (const p of ps) {
       hit(PLT(p.plant), { hop: 1, severity: p.otif_pct < 75 ? 0.5 : 0.2, valueUsd: 0, daysToImpact: null, note: `OTIF ${p.otif_pct}%` });
@@ -267,7 +267,7 @@ export function buildImpact(d: EntData, s: Scenario, r: ScenarioResult = runScen
   const labels = ["Event", "First contact", "Second hop", "Third hop", "Fourth hop", "Fifth hop"];
   const hops = [...new Set(steps.map((x) => x.hop))].sort().map((h) => ({ hop: h, label: labels[h] ?? `Hop ${h}` }));
   return { nodes, links, nodeHits, linkHits, steps, hops,
-    geoNote: "Plants, suppliers and customers are placed at their Supply Chain 360 addresses; legal entities at their first plant (an assumption)." };
+    geoNote: "Plants, suppliers and customers are placed at their Supply Chain addresses; legal entities at their first plant (an assumption)." };
 }
 
 // ------------------------------------------------------------------ 2. risk outcome
@@ -320,7 +320,7 @@ export function assessRisk(d: EntData, s: Scenario, r: ScenarioResult, imp: Impa
     const n = imp.nodes.find((x) => x.id === id);
     if (!n) continue;
     if (n.type === "Supplier" && d.suppliers.find((x) => x.supplier_id === id)?.single_source) {
-      spofIds.add(id); spofs.push({ id, name: n.name, why: "single-source supplier in Spend 360" });
+      spofIds.add(id); spofs.push({ id, name: n.name, why: "single-source supplier in Spend" });
     }
     if (n.type === "Plant" && h.severity > 0) {
       const sole = subs.filter((x) => `PLT:${x.plant}` === id && nz(x.capable_plants) === 1).map((x) => x.category);
@@ -446,7 +446,7 @@ export function mitigate(d: EntData, s: Scenario, levers: Levers = defaultLevers
       lv.push({ id: "altSource", label: "Additional alternate source", kind: "pct", value: L.altSource, derived: false,
         help: "Share of the remaining volume a second supplier can cover — your assumption." });
       lv.push({ id: "buffer", label: "Run on stock already held", kind: "toggle", value: L.buffer, derived: true,
-        help: "Each plant keeps building for its minimum days of inventory (Supply Chain 360)." });
+        help: "Each plant keeps building for its minimum days of inventory (Supply Chain)." });
       if (L.altSource) for (const p of Object.keys(loss)) {
         const v = loss[p] * L.altSource / 100; loss[p] -= v;
         actions.push({ id: `alt:${p}`, lever: "altSource", module: "SPD", derived: false, title: `Qualify a second source for ${plantName(d, p)}`,
@@ -475,14 +475,14 @@ export function mitigate(d: EntData, s: Scenario, levers: Levers = defaultLevers
     if (s.kind === "supplier") {
       const ap = sum(S.money_edges.filter((e) => e.type === "owesTo" && e.party_id === s.supplierId).map((e) => e.value_usd));
       lv.push({ id: "holdAp", label: "Hold open payables while supply is out", kind: "toggle", value: L.holdAp, derived: true,
-        help: "Working Capital 360 owesTo edge on the same golden supplier." });
+        help: "Working Capital owesTo edge on the same golden supplier." });
       if (L.holdAp && ap) actions.push({ id: "holdAp", lever: "holdAp", module: "WCP", derived: true, title: "Hold payables to the failed supplier",
         detail: "cash cushion, and leverage in the recovery conversation", protectedUsd: 0, cashUsd: ap });
     } else {
       const feeders = S.supplier_plant.filter((x) => x.plant === s.plant);
       const pause = sum(feeders.map((f) => nz(d.suppliers.find((x) => x.supplier_id === f.supplier_id)?.spend_usd) * f.share)) * weeks / 52;
       lv.push({ id: "pauseInbound", label: "Pause inbound purchase orders", kind: "toggle", value: L.pauseInbound, derived: true,
-        help: "Spend 360 spend × the plant's share of each feeder, for the outage window." });
+        help: "Spend spend × the plant's share of each feeder, for the outage window." });
       if (L.pauseInbound && pause) actions.push({ id: "pause", lever: "pauseInbound", module: "SPD", derived: true, title: `Pause POs into ${plantName(d, s.plant)}`,
         detail: `${feeders.length} suppliers`, protectedUsd: 0, cashUsd: pause });
       const cust = r.customers.map((c) => nz(d.customers.find((x) => x.customer_id === c.customer_id)?.ar_overdue_usd)).reduce((a, b) => a + b, 0);
